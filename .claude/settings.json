@@ -14,6 +14,7 @@
       "Bash(npx playwright codegen*)",
       "Bash(npx playwright install*)",
       "Bash(npm install*)",
+      "Bash(playwright-cli*)",
       "Bash(node scripts/*)",
       "Bash(node ./scripts/*)",
       "Read",

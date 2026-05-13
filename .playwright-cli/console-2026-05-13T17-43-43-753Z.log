@@ -1,0 +1,5 @@
+[    1635ms] [LOG] Could not find access token @ https://qa.taltektc.com/:179
+[    2050ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://qa.taltektc.com/favicon.ico:0
+[   38589ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://qa.taltektc.com/api/login_user.php:0
+[   38590ms] [LOG] Headers @ https://qa.taltektc.com/:149
+[   38590ms] [ERROR] Login error: Invalid email address @ https://qa.taltektc.com/:161

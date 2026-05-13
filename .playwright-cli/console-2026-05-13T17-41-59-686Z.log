@@ -1,0 +1,2 @@
+[    1530ms] [LOG] Could not find access token @ https://qa.taltektc.com/:179
+[    1933ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://qa.taltektc.com/favicon.ico:0

@@ -79,3 +79,4 @@ Project skills live under `.claude/skills/`. Read them before generating code:
 - `data-driven-testing` — JSON-data + `for-each-test` pattern
 - `excel-test-cases` — workbook schema and `excel-writer.js` usage
 - `locator-json` — locator JSON schema and `locator-loader.js` usage
+- `playwright-cli` — browser CLI for exploration, auto-emitting Playwright TS during generation, and `--debug=cli` test healing; see also `references/spec-driven-testing.md`, `references/test-generation.md`, `references/playwright-tests.md`

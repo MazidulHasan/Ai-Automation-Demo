@@ -1,0 +1,37 @@
+- generic [ref=e2]:
+  - img "Taltek TC" [ref=e5]
+  - generic [ref=e6]:
+    - navigation [ref=e7]:
+      - button [ref=e8] [cursor=pointer]:
+        - generic [ref=e9]: 
+      - list [ref=e11]:
+        - listitem [ref=e12]:
+          - link "Home (current)" [ref=e13] [cursor=pointer]:
+            - /url: "#"
+            - text: Home
+            - generic [ref=e14]: (current)
+        - listitem [ref=e15]:
+          - link "Login (current)" [ref=e16] [cursor=pointer]:
+            - /url: "#"
+            - text: Login
+            - generic [ref=e17]: (current)
+    - generic [ref=e22]:
+      - img "Taltek TC" [ref=e23]
+      - generic [ref=e24]:
+        - textbox "Email address or Student ID" [active] [ref=e26]
+        - generic [ref=e27]:
+          - textbox "Password" [ref=e28]
+          - generic [ref=e29] [cursor=pointer]: 
+        - paragraph
+        - button "Log In" [ref=e30] [cursor=pointer]
+      - heading "Forgot password?" [level=5] [ref=e31]:
+        - link "Forgot password?" [ref=e32] [cursor=pointer]:
+          - /url: forget_password.html
+      - separator [ref=e33]
+      - link "Create new account" [ref=e34] [cursor=pointer]:
+        - /url: signup.html
+    - contentinfo [ref=e35]:
+      - generic [ref=e36]:
+        - text: "© 2023 Copyright:"
+        - link "Taltek TC v 1.2" [ref=e37] [cursor=pointer]:
+          - /url: ""

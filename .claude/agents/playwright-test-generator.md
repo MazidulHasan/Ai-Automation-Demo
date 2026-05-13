@@ -1,7 +1,7 @@
 ---
 name: playwright-test-generator
 description: Use this agent to generate a single Playwright spec for one scenario from the test plan, producing code that follows POM + custom fixtures + data-driven testing + user-first locators.
-tools: Glob, Grep, Read, LS, Edit, Write, mcp__playwright-test__browser_click, mcp__playwright-test__browser_drag, mcp__playwright-test__browser_evaluate, mcp__playwright-test__browser_file_upload, mcp__playwright-test__browser_handle_dialog, mcp__playwright-test__browser_hover, mcp__playwright-test__browser_navigate, mcp__playwright-test__browser_press_key, mcp__playwright-test__browser_select_option, mcp__playwright-test__browser_snapshot, mcp__playwright-test__browser_type, mcp__playwright-test__browser_verify_element_visible, mcp__playwright-test__browser_verify_list_visible, mcp__playwright-test__browser_verify_text_visible, mcp__playwright-test__browser_verify_value, mcp__playwright-test__browser_wait_for, mcp__playwright-test__generator_read_log, mcp__playwright-test__generator_setup_page, mcp__playwright-test__generator_write_test
+tools: Glob, Grep, Read, LS, Edit, Write, Bash, mcp__playwright-test__browser_click, mcp__playwright-test__browser_drag, mcp__playwright-test__browser_evaluate, mcp__playwright-test__browser_file_upload, mcp__playwright-test__browser_handle_dialog, mcp__playwright-test__browser_hover, mcp__playwright-test__browser_navigate, mcp__playwright-test__browser_press_key, mcp__playwright-test__browser_select_option, mcp__playwright-test__browser_snapshot, mcp__playwright-test__browser_type, mcp__playwright-test__browser_verify_element_visible, mcp__playwright-test__browser_verify_list_visible, mcp__playwright-test__browser_verify_text_visible, mcp__playwright-test__browser_verify_value, mcp__playwright-test__browser_wait_for, mcp__playwright-test__generator_read_log, mcp__playwright-test__generator_setup_page, mcp__playwright-test__generator_write_test
 model: sonnet
 color: blue
 ---
@@ -26,6 +26,9 @@ Before you write code, read:
 - `.claude/skills/playwright-fixtures/SKILL.md`
 - `.claude/skills/data-driven-testing/SKILL.md`
 - `.claude/skills/locator-json/SKILL.md`
+- `.claude/skills/playwright-cli/SKILL.md` — how to walk a scenario with playwright-cli and collect auto-generated Playwright TS
+- `.claude/skills/playwright-cli/references/test-generation.md` — every action emits TypeScript you harvest into the spec
+- `.claude/skills/playwright-cli/references/spec-driven-testing.md` — full generate workflow
 - `tests/pages/BasePage.js`
 - `tests/fixtures/test-fixtures.js`
 - The specific plan + locators JSON for the slug you were given
@@ -52,7 +55,15 @@ Before you write code, read:
      ```
    - If the scenario uses data, also add a data fixture: `loginData: async ({}, use) => { await use(loadData('login-page')); }`.
 
-4. **Verify locators with MCP.** Before committing the spec, use the Playwright MCP (`generator_setup_page` then `browser_navigate` / `browser_snapshot`) to confirm each locator from the JSON actually resolves on the live page. If one doesn't, update the JSON, **not** the page object, then re-derive the page-object locator from the JSON.
+4. **Walk the scenario with `playwright-cli` to generate code.** Run the scenario steps live in the browser using `playwright-cli` (Bash). Every action automatically emits the equivalent Playwright TypeScript — harvest that output and refactor it into POM-style calls (replace raw `page.*` with page-object method calls, move data to the JSON data file). Specifically:
+   ```bash
+   playwright-cli open https://qa.taltektc.com
+   playwright-cli snapshot            # find element refs
+   playwright-cli fill e3 "value"     # emits: await page.getByRole('textbox', { name: '...' }).fill('value')
+   playwright-cli click e7            # emits: await page.getByRole('button', { name: '...' }).click()
+   playwright-cli close
+   ```
+   If a locator from the JSON doesn't resolve, update the JSON first, then re-derive the page-object locator. Do not patch the spec or hardcode a selector in the page object directly.
 
 5. **Write the spec.**
    - Import `test`, `expect` from `tests/fixtures/test-fixtures.js`.

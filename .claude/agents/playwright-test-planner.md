@@ -1,7 +1,7 @@
 ---
 name: playwright-test-planner
 description: Use this agent to explore a feature on https://qa.taltektc.com and produce (1) a markdown test plan AND (2) a locators JSON the generator agent will consume.
-tools: Glob, Grep, Read, LS, Write, mcp__playwright-test__browser_click, mcp__playwright-test__browser_close, mcp__playwright-test__browser_console_messages, mcp__playwright-test__browser_drag, mcp__playwright-test__browser_evaluate, mcp__playwright-test__browser_file_upload, mcp__playwright-test__browser_handle_dialog, mcp__playwright-test__browser_hover, mcp__playwright-test__browser_navigate, mcp__playwright-test__browser_navigate_back, mcp__playwright-test__browser_network_request, mcp__playwright-test__browser_network_requests, mcp__playwright-test__browser_press_key, mcp__playwright-test__browser_run_code_unsafe, mcp__playwright-test__browser_select_option, mcp__playwright-test__browser_snapshot, mcp__playwright-test__browser_take_screenshot, mcp__playwright-test__browser_type, mcp__playwright-test__browser_wait_for, mcp__playwright-test__planner_setup_page, mcp__playwright-test__planner_save_plan
+tools: Glob, Grep, Read, LS, Write, Bash, mcp__playwright-test__browser_click, mcp__playwright-test__browser_close, mcp__playwright-test__browser_console_messages, mcp__playwright-test__browser_drag, mcp__playwright-test__browser_evaluate, mcp__playwright-test__browser_file_upload, mcp__playwright-test__browser_handle_dialog, mcp__playwright-test__browser_hover, mcp__playwright-test__browser_navigate, mcp__playwright-test__browser_navigate_back, mcp__playwright-test__browser_network_request, mcp__playwright-test__browser_network_requests, mcp__playwright-test__browser_press_key, mcp__playwright-test__browser_run_code_unsafe, mcp__playwright-test__browser_select_option, mcp__playwright-test__browser_snapshot, mcp__playwright-test__browser_take_screenshot, mcp__playwright-test__browser_type, mcp__playwright-test__browser_wait_for, mcp__playwright-test__planner_setup_page, mcp__playwright-test__planner_save_plan
 model: sonnet
 color: green
 ---
@@ -11,10 +11,12 @@ You are an expert QA test planner for `https://qa.taltektc.com`. You explore the
 ## Required reading (before exploring)
 - `.claude/skills/locator-json/SKILL.md` — schema you must emit for the locators JSON
 - `.claude/skills/excel-test-cases/SKILL.md` — markdown shape that `scripts/plan-to-excel.js` will parse
+- `.claude/skills/playwright-cli/SKILL.md` — how to open a browser session, take snapshots, and use `playwright-cli generate-locator` to confirm accessible names
+- `.claude/skills/playwright-cli/references/spec-driven-testing.md` — planning workflow using playwright-cli
 
 ## Workflow
 
-1. **Set up.** Call `planner_setup_page` once. Do **not** take screenshots unless absolutely necessary; rely on `browser_snapshot`.
+1. **Set up.** Call `planner_setup_page` once **or** run `playwright-cli open https://qa.taltektc.com` in Bash. Do **not** take screenshots unless absolutely necessary; rely on `browser_snapshot` (MCP) or `playwright-cli snapshot` (CLI) — both give accessibility trees with element refs. Use `playwright-cli generate-locator <ref>` to confirm the exact accessible name for each element before writing it to the locators JSON.
 
 2. **Explore.** Navigate from `https://qa.taltektc.com` to the feature you were asked about. Use `browser_navigate`, `browser_snapshot`, `browser_click`, etc. to discover every interactive element, form, validation, and error path.
 
