@@ -1,0 +1,65 @@
+{
+  "validCredentials": [
+    {
+      "scenario": "valid email login",
+      "emailOrId": "demo@taltektc.com",
+      "password": "changeme",
+      "type": "email"
+    },
+    {
+      "scenario": "valid student ID login",
+      "emailOrId": "STU001",
+      "password": "changeme",
+      "type": "studentId"
+    }
+  ],
+  "invalidCredentials": [
+    {
+      "scenario": "unregistered email",
+      "emailOrId": "notauser@example.com",
+      "password": "anypass",
+      "expectedError": "Invalid email address"
+    },
+    {
+      "scenario": "wrong password",
+      "emailOrId": "demo@taltektc.com",
+      "password": "wrongpass",
+      "expectedError": null
+    },
+    {
+      "scenario": "invalid student ID",
+      "emailOrId": "INVALID999",
+      "password": "anypass",
+      "expectedError": "Invalid student ID"
+    }
+  ],
+  "emptyFormVariants": [
+    {
+      "scenario": "both fields empty",
+      "emailOrId": "",
+      "password": ""
+    },
+    {
+      "scenario": "only email/ID filled",
+      "emailOrId": "test@example.com",
+      "password": ""
+    },
+    {
+      "scenario": "only password filled",
+      "emailOrId": "",
+      "password": "somepass"
+    }
+  ],
+  "securityPayloads": [
+    {
+      "scenario": "SQL injection attempt",
+      "emailOrId": "' OR '1'='1",
+      "password": "x"
+    },
+    {
+      "scenario": "XSS payload",
+      "emailOrId": "<script>alert('xss')</script>",
+      "password": "x"
+    }
+  ]
+}

@@ -27,7 +27,9 @@ Then run the four phases below **in order**. After each phase, print a one-line 
 
 Pick a kebab-case slug for the feature (e.g. `login-page` from "login page"). Call this `<slug>` for the rest of the run.
 
-Invoke the **`playwright-test-planner`** agent with this brief:
+Invoke the **`playwright-test-planner`** agent using `subagent_type: "playwright-test-planner"` — never substitute `general-purpose`. The planner has the Playwright MCP tools and will open a **visible headed browser** (configured via `--headed` in `.claude/settings.json`) so the user can watch the exploration live.
+
+Brief to pass to the agent:
 
 > Explore `https://qa.taltektc.com` and produce a test plan for the feature: **$ARGUMENTS**.
 >
@@ -41,19 +43,26 @@ When the agent returns, verify both files exist with `Read`/`Glob`. If either is
 
 ## Phase 2 — Excel test cases
 
-Run:
+Run the script with **both** arguments — the plan file and the full xlsx output path:
 
 ```bash
 node scripts/plan-to-excel.js specs/<slug>-plan.md tests/test-cases/<slug>.xlsx
 ```
 
-This produces `tests/test-cases/<slug>.xlsx` with one row per scenario. If the script reports zero rows, re-invoke the planner with the note that the markdown was un-parsable.
+Immediately after, verify the file was created at the correct path:
+
+```bash
+# must print the xlsx path — if it prints nothing, the script wrote to the wrong location
+npx --yes glob-cli "tests/test-cases/<slug>.xlsx"
+```
+
+If the xlsx is missing: check that you passed the full output path (not just the slug) as the second argument and re-run. If the script reports zero rows, re-invoke the planner with the note that the markdown was un-parsable.
 
 ## Phase 3 — Generate code, one scenario at a time
 
 Read the plan (`specs/<slug>-plan.md`) and parse every scenario heading (lines starting with `#### `). For **each** scenario, in order:
 
-Invoke the **`playwright-test-generator`** agent with this brief:
+Invoke the **`playwright-test-generator`** agent using `subagent_type: "playwright-test-generator"` with this brief:
 
 > Generate a Playwright test for scenario **"<scenario title>"** of feature **<slug>**.
 >
@@ -83,7 +92,7 @@ npx playwright test tests/e2e/<slug> --reporter=list
 
 If exit code is `0`, report success with the count of passing tests and stop.
 
-If anything fails, invoke the **`playwright-test-healer`** agent:
+If anything fails, invoke the **`playwright-test-healer`** agent using `subagent_type: "playwright-test-healer"`:
 
 > Tests under `tests/e2e/<slug>` are failing. Use `test_run` / `test_debug` and the Playwright MCP to diagnose and fix them. Keep iterating until the suite is green, or mark a genuinely-unfixable test as `test.fixme` with a comment explaining the blocker. Do not modify the page object's locators without first cross-checking against `tests/locators/<slug>.locators.json` — if the locator JSON is stale, update both.
 

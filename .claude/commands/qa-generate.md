@@ -24,6 +24,6 @@ allowed-tools: Read, Write, Edit, Glob, Grep, Bash, Agent
 
 3. Parse `specs/$ARGUMENTS-plan.md` for every `#### ` scenario heading.
 
-4. For each scenario, invoke the **`playwright-test-generator`** agent with the brief shown in `/qa-automate`'s Phase 3. Do them serially so the page object is created once and reused.
+4. For each scenario, invoke the **`playwright-test-generator`** agent using `subagent_type: "playwright-test-generator"` with the brief shown in `/qa-automate`'s Phase 3. Do them serially so the page object is created once and reused.
 
 5. After the loop, list every file created or modified and remind the user they can now run `/qa-heal $ARGUMENTS`.

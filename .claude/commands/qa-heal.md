@@ -16,7 +16,7 @@ allowed-tools: Read, Edit, Glob, Grep, Bash, Agent
 
 2. If exit code is `0`, print a green summary (passed count) and stop.
 
-3. Otherwise invoke the **`playwright-test-healer`** agent:
+3. Otherwise invoke the **`playwright-test-healer`** agent using `subagent_type: "playwright-test-healer"`:
 
    > Tests under `tests/e2e/$ARGUMENTS` are failing. Use `test_run` / `test_debug` plus Playwright MCP (`browser_snapshot`, `browser_generate_locator`) to diagnose and fix. Iterate until the suite is green or a test is genuinely unfixable — in that case mark it `test.fixme` with a comment.
    >

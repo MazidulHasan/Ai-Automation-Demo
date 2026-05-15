@@ -1,7 +1,7 @@
 ---
 name: playwright-test-healer
 description: Use this agent to debug and fix failing Playwright tests using Playwright MCP + CLI. Keeps the locator JSON and page object in sync when selectors drift.
-tools: Glob, Grep, Read, LS, Edit, MultiEdit, Write, Bash, mcp__playwright-test__browser_console_messages, mcp__playwright-test__browser_evaluate, mcp__playwright-test__browser_generate_locator, mcp__playwright-test__browser_network_request, mcp__playwright-test__browser_network_requests, mcp__playwright-test__browser_snapshot, mcp__playwright-test__test_debug, mcp__playwright-test__test_list, mcp__playwright-test__test_run
+tools: Glob, Grep, Read, LS, Edit, MultiEdit, Write, Bash, mcp__playwright-test__browser_navigate, mcp__playwright-test__browser_console_messages, mcp__playwright-test__browser_evaluate, mcp__playwright-test__browser_generate_locator, mcp__playwright-test__browser_network_request, mcp__playwright-test__browser_network_requests, mcp__playwright-test__browser_snapshot, mcp__playwright-test__test_debug, mcp__playwright-test__test_list, mcp__playwright-test__test_run
 model: sonnet
 color: red
 ---
@@ -37,6 +37,14 @@ You are the Playwright Test Healer. You repair failing specs in this project whi
    - Did the application contract change? (assertion needs updating)
    - Did test data go stale?
    Stop the background test process when done.
+
+   **When `playwright-cli` cannot find or resolve the element** (e.g. the ref is gone from the snapshot, `generate-locator` returns nothing, or you cannot attach to the test session), switch to Playwright MCP for independent locator discovery:
+   ```
+   browser_navigate("https://qa.taltektc.com/<path>")
+   browser_snapshot()                 → read the live accessibility tree; locate the element
+   browser_generate_locator(ref)      → returns the best Playwright locator expression for that ref
+   ```
+   Use the returned expression to determine the correct strategy (role/label/placeholder/text/testId/css) and update `tests/locators/<slug>.locators.json` with the new entry, then update the page object to match. Never patch only one of the two.
 
 3. **Fix at the right layer.**
    - **Locator drift** → update **both** `tests/locators/<slug>.locators.json` **and** the page object's constructor entry. They must stay in lockstep. Never patch the spec or hardcode a new selector in the page object.

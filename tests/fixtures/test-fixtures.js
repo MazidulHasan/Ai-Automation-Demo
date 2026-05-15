@@ -10,6 +10,7 @@
 
 const base = require('@playwright/test');
 const { loadData } = require('../utils/data-loader');
+const { LoginPage } = require('../pages/LoginPage');
 
 const test = base.test.extend({
   // ---- credentials / shared data ---------------------------------------
@@ -21,16 +22,14 @@ const test = base.test.extend({
   },
 
   // ---- page-object fixtures --------------------------------------------
-  // Register feature page objects below. Example pattern:
-  //
-  //   const { LoginPage } = require('../pages/LoginPage');
-  //   loginPage: async ({ page }, use) => { await use(new LoginPage(page)); },
-  //
-  // The generator agent appends entries here when it scaffolds a new page.
+  loginPage: async ({ page }, use) => {
+    await use(new LoginPage(page));
+  },
 
   // ---- per-feature data fixtures ---------------------------------------
-  // Example:
-  //   loginData: async ({}, use) => { await use(loadData('login-page')); },
+  loginData: async ({}, use) => {
+    await use(loadData('login-page'));
+  },
 });
 
 module.exports = { test, expect: base.expect, loadData };

@@ -12,7 +12,7 @@ allowed-tools: Read, Write, Glob, Grep, Bash, Agent
 
 2. Choose a kebab-case slug from the argument (e.g. `checkout-flow`).
 
-3. Invoke the **`playwright-test-planner`** agent:
+3. Invoke the **`playwright-test-planner`** agent using `subagent_type: "playwright-test-planner"` (never `general-purpose`). It will open a visible headed browser — the user can watch the exploration live:
 
    > Explore `https://qa.taltektc.com` and produce a test plan for **$ARGUMENTS**.
    >
@@ -24,10 +24,12 @@ allowed-tools: Read, Write, Glob, Grep, Bash, Agent
    >
    > Every interactive element referenced in any scenario must appear in the locators JSON.
 
-4. After the agent returns, run:
+4. After the agent returns, run the script with **both** arguments — the plan file and the full xlsx output path:
 
    ```bash
    node scripts/plan-to-excel.js specs/<slug>-plan.md tests/test-cases/<slug>.xlsx
    ```
+
+   Then verify the file landed in the right place with `Glob` (`tests/test-cases/<slug>.xlsx`). If the file is absent, the second argument was wrong — re-run with the full path.
 
 5. Report the three artifacts and the scenario count parsed from the markdown.

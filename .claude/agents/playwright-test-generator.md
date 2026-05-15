@@ -1,7 +1,7 @@
 ---
 name: playwright-test-generator
 description: Use this agent to generate a single Playwright spec for one scenario from the test plan, producing code that follows POM + custom fixtures + data-driven testing + user-first locators.
-tools: Glob, Grep, Read, LS, Edit, Write, Bash, mcp__playwright-test__browser_click, mcp__playwright-test__browser_drag, mcp__playwright-test__browser_evaluate, mcp__playwright-test__browser_file_upload, mcp__playwright-test__browser_handle_dialog, mcp__playwright-test__browser_hover, mcp__playwright-test__browser_navigate, mcp__playwright-test__browser_press_key, mcp__playwright-test__browser_select_option, mcp__playwright-test__browser_snapshot, mcp__playwright-test__browser_type, mcp__playwright-test__browser_verify_element_visible, mcp__playwright-test__browser_verify_list_visible, mcp__playwright-test__browser_verify_text_visible, mcp__playwright-test__browser_verify_value, mcp__playwright-test__browser_wait_for, mcp__playwright-test__generator_read_log, mcp__playwright-test__generator_setup_page, mcp__playwright-test__generator_write_test
+tools: Glob, Grep, Read, LS, Edit, Write, Bash, mcp__playwright-test__browser_click, mcp__playwright-test__browser_drag, mcp__playwright-test__browser_evaluate, mcp__playwright-test__browser_file_upload, mcp__playwright-test__browser_handle_dialog, mcp__playwright-test__browser_hover, mcp__playwright-test__browser_navigate, mcp__playwright-test__browser_press_key, mcp__playwright-test__browser_select_option, mcp__playwright-test__browser_snapshot, mcp__playwright-test__browser_generate_locator, mcp__playwright-test__browser_type, mcp__playwright-test__browser_verify_element_visible, mcp__playwright-test__browser_verify_list_visible, mcp__playwright-test__browser_verify_text_visible, mcp__playwright-test__browser_verify_value, mcp__playwright-test__browser_wait_for, mcp__playwright-test__generator_read_log, mcp__playwright-test__generator_setup_page, mcp__playwright-test__generator_write_test
 model: sonnet
 color: blue
 ---
@@ -55,15 +55,25 @@ Before you write code, read:
      ```
    - If the scenario uses data, also add a data fixture: `loginData: async ({}, use) => { await use(loadData('login-page')); }`.
 
-4. **Walk the scenario with `playwright-cli` to generate code.** Run the scenario steps live in the browser using `playwright-cli` (Bash). Every action automatically emits the equivalent Playwright TypeScript — harvest that output and refactor it into POM-style calls (replace raw `page.*` with page-object method calls, move data to the JSON data file). Specifically:
+4. **Walk the scenario live with `playwright-cli` to generate code.** This step is **mandatory** — do not skip it and write the spec from memory. Open a real browser, walk every step from the plan, and harvest the auto-emitted TypeScript:
    ```bash
    playwright-cli open https://qa.taltektc.com
-   playwright-cli snapshot            # find element refs
-   playwright-cli fill e3 "value"     # emits: await page.getByRole('textbox', { name: '...' }).fill('value')
-   playwright-cli click e7            # emits: await page.getByRole('button', { name: '...' }).click()
+   playwright-cli snapshot                     # get element refs (e1, e2, …)
+   playwright-cli fill e3 "value"              # emits: await page.getByRole('textbox', { name: '…' }).fill('value')
+   playwright-cli click e7                     # emits: await page.getByRole('button', { name: '…' }).click()
    playwright-cli close
    ```
-   If a locator from the JSON doesn't resolve, update the JSON first, then re-derive the page-object locator. Do not patch the spec or hardcode a selector in the page object directly.
+   Refactor the emitted TypeScript into POM-style calls: replace raw `page.*` expressions with page-object method calls and move literal data values into the JSON data file.
+
+   **If a locator from the JSON does not resolve during the walk:**
+   - Do NOT hardcode a selector in the page object or spec.
+   - Use Playwright MCP to find the element on the live page:
+     ```
+     browser_navigate → https://qa.taltektc.com
+     browser_snapshot → identify the element ref
+     browser_generate_locator(ref) → returns the best Playwright locator expression
+     ```
+   - Update `tests/locators/<slug>.locators.json` with the corrected entry (following the role→label→placeholder→text→testId→css priority), then re-derive the page-object locator from the updated JSON.
 
 5. **Write the spec.**
    - Import `test`, `expect` from `tests/fixtures/test-fixtures.js`.

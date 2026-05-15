@@ -2,7 +2,14 @@
   "permissions": {
     "allow": [
       "Bash(npx playwright-cli *)",
-      "Bash(npx --no-install playwright-cli --version)"
+      "Bash(npx --no-install playwright-cli --version)",
+      "WebFetch(domain:qa.taltektc.com)",
+      "Bash(curl -s \"https://qa.taltektc.com/\")",
+      "Bash(curl -s \"https://qa.taltektc.com/forget_password.html\")",
+      "Bash(curl *)"
     ]
-  }
+  },
+  "enabledMcpjsonServers": [
+    "playwright-test"
+  ]
 }

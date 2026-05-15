@@ -1,0 +1,59 @@
+{
+  "feature": "login-page",
+  "url": "https://qa.taltektc.com/",
+  "elements": {
+    "emailOrIdInput": {
+      "strategy": "placeholder",
+      "placeholder": "Email address or Student ID",
+      "description": "Single field that accepts either a valid email address or a Student ID. JS routes as email when value matches \\S+@\\S+\\.\\S+, otherwise as id."
+    },
+    "passwordInput": {
+      "strategy": "placeholder",
+      "placeholder": "Password",
+      "description": "Password field with a show/hide toggle icon (.toggle-password / .fa-eye)"
+    },
+    "logInButton": {
+      "strategy": "role",
+      "role": "button",
+      "name": "Log In",
+      "description": "Primary submit button — input[type=submit] with value 'Log In'"
+    },
+    "errorMessage": {
+      "strategy": "css",
+      "css": "#error-msg",
+      "description": "FIXME: brittle — inline <p> that receives the API error message string; no accessible name or role available"
+    },
+    "successMessage": {
+      "strategy": "css",
+      "css": "#success_message",
+      "description": "FIXME: brittle — div for success notifications; no accessible name available"
+    },
+    "formContainer": {
+      "strategy": "css",
+      "css": ".container#wrap",
+      "description": "FIXME: brittle — outer wrapper div hidden via d-none until handleVisibilityChange removes the class; no accessible name available"
+    },
+    "passwordToggleIcon": {
+      "strategy": "css",
+      "css": ".toggle-password",
+      "description": "FIXME: brittle — eye icon <i> element that toggles password visibility; no accessible name available"
+    },
+    "forgotPasswordLink": {
+      "strategy": "role",
+      "role": "link",
+      "name": "Forgot password?",
+      "description": "Link to forget_password.html"
+    },
+    "createNewAccountLink": {
+      "strategy": "role",
+      "role": "link",
+      "name": "Create new account",
+      "description": "Link to signup.html"
+    },
+    "siteLogoHeader": {
+      "strategy": "altText",
+      "altText": "Taltek TC",
+      "description": "Sidebar/header logo image"
+    }
+  }
+}
