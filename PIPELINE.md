@@ -21,15 +21,20 @@ The Playwright MCP server is configured in `.claude/settings.json` with `--heade
 
 | Command | What it does |
 |---|---|
-| `/qa-automate <feature>` | Full pipeline: Plan → Excel → Generate → Heal |
-| `/qa-plan <feature>` | Phase 1 only: explore + plan + locators + Excel |
+| `/qa-automate <URL> <feature>` | Full pipeline: Plan → Excel → Generate → Heal |
+| `/qa-plan <URL> <feature>` | Phase 1 only: explore + plan + locators + Excel |
 | `/qa-generate <slug>` | Phase 2 only: generate specs from an existing plan |
 | `/qa-heal <slug>` | Phase 3 only: run suite + heal failures |
 
+`<URL>` is optional if `BASE_URL` environment variable is already set.
+
 ---
 
-## Full pipeline: `/qa-automate <feature>`
-Example of the execution: `"Run the qa-automate pipeline for login page"` or `"/qa-automate login page"` or `/qa-automate full application`
+## Full pipeline: `/qa-automate <URL> <feature>`
+Example of the execution:
+- `/qa-automate https://www.saucedemo.com/ login page`
+- `/qa-automate https://example.com/app checkout flow`
+- `/qa-automate full application` ← uses `BASE_URL` env var
 ### Step 1 — Claude reads the command
 
 Claude Code looks up `.claude/commands/qa-automate.md` and executes the instructions inside. Before doing any work it reads the project standards:
@@ -114,7 +119,7 @@ For each `#### ` heading in the plan, Claude invokes a fresh generator agent wit
 
 5. **Walks the scenario live with `playwright-cli`** — this step is mandatory and runs before the spec is written:
    ```bash
-   playwright-cli open https://qa.taltektc.com
+   playwright-cli open <TARGET_URL>
    playwright-cli snapshot            # get element refs (e1, e2, …)
    playwright-cli fill e3 "value"     # auto-emits: await page.getByRole('textbox', { name: '…' }).fill('value')
    playwright-cli click e7            # auto-emits: await page.getByRole('button', { name: '…' }).click()
@@ -172,7 +177,7 @@ The healer's diagnosis loop for each failure:
 
 3. If playwright-cli cannot resolve the element (ref missing from snapshot,
    generate-locator returns nothing, or attach fails) → switch to Playwright MCP:
-   browser_navigate("https://qa.taltektc.com/<path>")
+   browser_navigate("<TARGET_URL>/<path>")
    browser_snapshot()                 → read live accessibility tree
    browser_generate_locator(ref)      → returns best Playwright locator expression
 
@@ -212,7 +217,7 @@ tests/
 ## How the pieces connect
 
 ```
-/qa-automate "login page"
+/qa-automate https://www.saucedemo.com/ login page
         │
         ▼
 qa-automate.md (orchestrator)
@@ -286,4 +291,4 @@ qa-automate.md (orchestrator)
 | "Unknown locator key" at runtime | Locator in page object not in JSON | Add the element to `tests/locators/<slug>.locators.json` first |
 | `playwright-cli generate-locator` returns nothing during healing | Element removed or renamed in the app | Use MCP fallback: `browser_navigate` → `browser_snapshot` → `browser_generate_locator` to find the new locator |
 | Generator spec written without `playwright-cli` walk | Agent skipped Step 5 | Re-run the generator with an explicit note that the `playwright-cli` walk is mandatory before writing any spec code |
-| Valid-login tests skip in CI | `QA_USER` env var not set | `$env:QA_USER="your@email.com"; $env:QA_PASS="yourpass"` before running |
+| Valid-login tests skip in CI | `QA_USER` / `QA_PASS` env vars not set | `$env:QA_USER="username"; $env:QA_PASS="password"` before running |

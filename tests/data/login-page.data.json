@@ -1,65 +1,74 @@
 {
   "validCredentials": [
     {
-      "scenario": "valid email login",
-      "emailOrId": "demo@taltektc.com",
-      "password": "changeme",
-      "type": "email"
+      "scenario": "standard_user",
+      "username": "standard_user",
+      "password": "secret_sauce"
     },
     {
-      "scenario": "valid student ID login",
-      "emailOrId": "STU001",
-      "password": "changeme",
-      "type": "studentId"
+      "scenario": "performance_glitch_user",
+      "username": "performance_glitch_user",
+      "password": "secret_sauce"
+    },
+    {
+      "scenario": "problem_user",
+      "username": "problem_user",
+      "password": "secret_sauce"
+    },
+    {
+      "scenario": "error_user",
+      "username": "error_user",
+      "password": "secret_sauce"
+    },
+    {
+      "scenario": "visual_user",
+      "username": "visual_user",
+      "password": "secret_sauce"
     }
   ],
   "invalidCredentials": [
     {
-      "scenario": "unregistered email",
-      "emailOrId": "notauser@example.com",
-      "password": "anypass",
-      "expectedError": "Invalid email address"
+      "scenario": "unrecognised username and password",
+      "username": "not_a_real_user",
+      "password": "wrong_password",
+      "expectedError": "Epic sadface: Username and password do not match any user in this service"
     },
     {
-      "scenario": "wrong password",
-      "emailOrId": "demo@taltektc.com",
-      "password": "wrongpass",
-      "expectedError": null
-    },
-    {
-      "scenario": "invalid student ID",
-      "emailOrId": "INVALID999",
-      "password": "anypass",
-      "expectedError": "Invalid student ID"
+      "scenario": "correct username with wrong password",
+      "username": "standard_user",
+      "password": "wrong_password",
+      "expectedError": "Epic sadface: Username and password do not match any user in this service"
     }
   ],
-  "emptyFormVariants": [
-    {
-      "scenario": "both fields empty",
-      "emailOrId": "",
-      "password": ""
-    },
-    {
-      "scenario": "only email/ID filled",
-      "emailOrId": "test@example.com",
-      "password": ""
-    },
-    {
-      "scenario": "only password filled",
-      "emailOrId": "",
-      "password": "somepass"
-    }
-  ],
-  "securityPayloads": [
-    {
-      "scenario": "SQL injection attempt",
-      "emailOrId": "' OR '1'='1",
-      "password": "x"
-    },
-    {
-      "scenario": "XSS payload",
-      "emailOrId": "<script>alert('xss')</script>",
-      "password": "x"
-    }
-  ]
+  "lockedOutUser": {
+    "username": "locked_out_user",
+    "password": "secret_sauce",
+    "expectedError": "Epic sadface: Sorry, this user has been locked out."
+  },
+  "emptyCredentials": {
+    "expectedError": "Epic sadface: Username is required"
+  },
+  "emptyPassword": {
+    "username": "standard_user",
+    "expectedError": "Epic sadface: Password is required"
+  },
+  "dismissError": {
+    "username": "invalid_user",
+    "password": "wrong_password",
+    "expectedError": "Epic sadface: Username and password do not match any user in this service"
+  },
+  "whitespaceUsername": {
+    "username": "  standard_user  ",
+    "password": "secret_sauce",
+    "expectedError": "Epic sadface: Username and password do not match any user in this service"
+  },
+  "standardUser": {
+    "username": "standard_user",
+    "password": "secret_sauce"
+  },
+  "badCredentials": {
+    "username": "bad_user",
+    "password": "bad_pass",
+    "expectedError": "Epic sadface: Username and password do not match any user in this service"
+  }
 }

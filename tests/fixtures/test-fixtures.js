@@ -9,21 +9,21 @@
 // the bottom; default everything to test-scoped.
 
 const base = require('@playwright/test');
-const { loadData } = require('../utils/data-loader');
 const { LoginPage } = require('../pages/LoginPage');
+const { loadData } = require('../utils/data-loader');
 
 const test = base.test.extend({
-  // ---- credentials / shared data ---------------------------------------
-  testUser: async ({}, use) => {
-    await use({
-      username: process.env.QA_USER || 'demo@taltektc.com',
-      password: process.env.QA_PASS || 'changeme',
-    });
-  },
-
   // ---- page-object fixtures --------------------------------------------
   loginPage: async ({ page }, use) => {
     await use(new LoginPage(page));
+  },
+
+  // ---- credentials / shared data ---------------------------------------
+  testUser: async ({}, use) => {
+    await use({
+      username: process.env.QA_USER,
+      password: process.env.QA_PASS,
+    });
   },
 
   // ---- per-feature data fixtures ---------------------------------------

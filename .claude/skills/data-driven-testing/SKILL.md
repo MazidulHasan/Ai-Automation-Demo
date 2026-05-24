@@ -19,12 +19,12 @@ description: Project pattern for parameterising specs from JSON test data. Read 
 // tests/data/login-page.data.json
 {
   "validLogin": [
-    { "scenario": "standard user",  "username": "demo@taltektc.com", "password": "Password1!" },
-    { "scenario": "admin user",     "username": "admin@taltektc.com", "password": "Admin1!" }
+    { "scenario": "standard user",  "username": "standard_user", "password": "secret_sauce" },
+    { "scenario": "admin user",     "username": "admin_user",    "password": "admin_pass" }
   ],
   "invalidLogin": [
-    { "scenario": "wrong password", "username": "demo@taltektc.com", "password": "x", "expectError": "Invalid credentials" },
-    { "scenario": "empty username", "username": "",                  "password": "x", "expectError": "Username is required" }
+    { "scenario": "wrong password", "username": "standard_user", "password": "wrongpass", "expectError": "Invalid credentials" },
+    { "scenario": "empty username", "username": "",              "password": "x",          "expectError": "Username is required" }
   ]
 }
 ```

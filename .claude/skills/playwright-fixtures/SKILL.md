@@ -26,8 +26,8 @@ const test = base.test.extend({
 
   testUser: async ({}, use) => {
     await use({
-      username: process.env.QA_USER || 'demo@taltektc.com',
-      password: process.env.QA_PASS || 'changeme',
+      username: process.env.QA_USER,
+      password: process.env.QA_PASS,
     });
   },
 

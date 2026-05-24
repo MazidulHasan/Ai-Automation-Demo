@@ -1,59 +1,53 @@
 {
   "feature": "login-page",
-  "url": "https://qa.taltektc.com/",
+  "url": "https://www.saucedemo.com/",
   "elements": {
-    "emailOrIdInput": {
+    "usernameInput": {
       "strategy": "placeholder",
-      "placeholder": "Email address or Student ID",
-      "description": "Single field that accepts either a valid email address or a Student ID. JS routes as email when value matches \\S+@\\S+\\.\\S+, otherwise as id."
+      "placeholder": "Username",
+      "description": "Username text input on the login form (id=user-name, data-test=username)"
     },
     "passwordInput": {
       "strategy": "placeholder",
       "placeholder": "Password",
-      "description": "Password field with a show/hide toggle icon (.toggle-password / .fa-eye)"
+      "description": "Password text input on the login form (type=password, id=password, data-test=password); characters are masked"
     },
-    "logInButton": {
+    "loginButton": {
       "strategy": "role",
       "role": "button",
-      "name": "Log In",
-      "description": "Primary submit button — input[type=submit] with value 'Log In'"
+      "name": "Login",
+      "exact": true,
+      "description": "Primary submit button that triggers authentication (data-test=login-button)"
     },
-    "errorMessage": {
-      "strategy": "css",
-      "css": "#error-msg",
-      "description": "FIXME: brittle — inline <p> that receives the API error message string; no accessible name or role available"
+    "errorBanner": {
+      "strategy": "testId",
+      "testId": "error",
+      "description": "Inline error heading rendered as an h3 with data-test=\"error\"; contains the full error message text"
     },
-    "successMessage": {
-      "strategy": "css",
-      "css": "#success_message",
-      "description": "FIXME: brittle — div for success notifications; no accessible name available"
+    "errorDismissButton": {
+      "strategy": "testId",
+      "testId": "error-button",
+      "description": "Close/dismiss button inside the error banner (data-test=error-button, class=error-button); clicking it removes the error banner"
     },
-    "formContainer": {
-      "strategy": "css",
-      "css": ".container#wrap",
-      "description": "FIXME: brittle — outer wrapper div hidden via d-none until handleVisibilityChange removes the class; no accessible name available"
+    "pageTitle": {
+      "strategy": "text",
+      "text": "Swag Labs",
+      "exact": true,
+      "description": "Brand/logo text rendered at the top of the login page"
     },
-    "passwordToggleIcon": {
-      "strategy": "css",
-      "css": ".toggle-password",
-      "description": "FIXME: brittle — eye icon <i> element that toggles password visibility; no accessible name available"
-    },
-    "forgotPasswordLink": {
+    "acceptedUsernamesHeading": {
       "strategy": "role",
-      "role": "link",
-      "name": "Forgot password?",
-      "description": "Link to forget_password.html"
+      "role": "heading",
+      "name": "Accepted usernames are:",
+      "exact": true,
+      "description": "Section heading listing valid test usernames displayed below the login form"
     },
-    "createNewAccountLink": {
+    "passwordHintHeading": {
       "strategy": "role",
-      "role": "link",
-      "name": "Create new account",
-      "description": "Link to signup.html"
-    },
-    "siteLogoHeader": {
-      "strategy": "altText",
-      "altText": "Taltek TC",
-      "description": "Sidebar/header logo image"
+      "role": "heading",
+      "name": "Password for all users:",
+      "exact": true,
+      "description": "Section heading showing the shared password hint displayed below the login form"
     }
   }
 }

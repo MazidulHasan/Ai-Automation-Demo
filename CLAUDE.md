@@ -1,12 +1,21 @@
-# Project: qa.taltektc.com — Playwright Automation Framework
+# Project: Universal Playwright Automation Framework
 
-This project automates testing of `https://qa.taltektc.com` with Playwright + JavaScript, driven end-to-end by Claude Code.
+This project automates testing of **any web application** with Playwright + JavaScript, driven end-to-end by Claude Code.
 
 ## Single-command workflow
 
 ```
-/qa-automate <feature-or-page>
+/qa-automate <URL> <feature-or-page>
 ```
+
+Examples:
+```
+/qa-automate https://www.saucedemo.com/ login page
+/qa-automate https://www.saucedemo.com/ shopping cart
+/qa-automate https://example.com/app checkout flow
+```
+
+If `<URL>` is omitted, set the `BASE_URL` environment variable before running.
 
 It runs three phases:
 

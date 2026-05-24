@@ -1,14 +1,21 @@
 ---
-description: End-to-end QA automation for qa.taltektc.com — plans test cases, generates Playwright code, runs and self-heals.
-argument-hint: <feature or page to test, e.g. "login page", "profile settings">
+description: End-to-end QA automation for any web application — plans test cases, generates Playwright code, runs and self-heals.
+argument-hint: <URL> <feature or page to test, e.g. "https://www.saucedemo.com/ login page">
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash, Agent
 ---
 
 # /qa-automate — single-command Playwright automation
 
-You are orchestrating an end-to-end QA automation pipeline for `https://qa.taltektc.com`.
+You are orchestrating an end-to-end QA automation pipeline.
 
-**Target feature:** $ARGUMENTS
+**Arguments:** $ARGUMENTS
+
+Parse `$ARGUMENTS` as follows:
+- If the first token starts with `http://` or `https://`, treat it as `<TARGET_URL>` and everything after it as `<FEATURE>`.
+- Otherwise treat the entire string as `<FEATURE>` and use `process.env.BASE_URL` as `<TARGET_URL>`. If `BASE_URL` is not set, stop and ask the user to provide a URL.
+
+**Target URL:** `<TARGET_URL>` (derived above)
+**Target feature:** `<FEATURE>` (derived above)
 
 Before doing anything else, read these so the work that follows obeys the standards:
 
@@ -31,7 +38,7 @@ Invoke the **`playwright-test-planner`** agent using `subagent_type: "playwright
 
 Brief to pass to the agent:
 
-> Explore `https://qa.taltektc.com` and produce a test plan for the feature: **$ARGUMENTS**.
+> Explore `<TARGET_URL>` and produce a test plan for the feature: **<FEATURE>**.
 >
 > 1. Use `planner_setup_page` once, then navigate and use `browser_snapshot` to understand the page.
 > 2. Cover happy paths, edge cases, validation, error handling, and at least one negative scenario.
@@ -103,7 +110,8 @@ After the healer returns, re-run the suite once to confirm green.
 ## Final report (always print)
 
 ```
-Feature: $ARGUMENTS
+URL:     <TARGET_URL>
+Feature: <FEATURE>
 Slug:    <slug>
 
 Outputs

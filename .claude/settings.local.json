@@ -3,10 +3,13 @@
     "allow": [
       "Bash(npx playwright-cli *)",
       "Bash(npx --no-install playwright-cli --version)",
-      "WebFetch(domain:qa.taltektc.com)",
-      "Bash(curl -s \"https://qa.taltektc.com/\")",
-      "Bash(curl -s \"https://qa.taltektc.com/forget_password.html\")",
-      "Bash(curl *)"
+      "WebFetch(*)",
+      "Bash(curl *)",
+      "mcp__playwright-test__planner_setup_page",
+      "mcp__playwright-test__browser_navigate",
+      "mcp__playwright-test__planner_save_plan",
+      "mcp__playwright-test__test_run",
+      "mcp__playwright-test__test_debug"
     ]
   },
   "enabledMcpjsonServers": [

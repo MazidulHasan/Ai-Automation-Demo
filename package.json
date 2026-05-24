@@ -1,14 +1,14 @@
 {
   "name": "demoproject",
   "version": "1.0.0",
-  "description": "Playwright + Claude Code automation framework for https://qa.taltektc.com",
+  "description": "Universal Playwright + Claude Code automation framework for any web application",
   "main": "index.js",
   "scripts": {
     "test": "playwright test",
     "test:headed": "playwright test --headed",
     "test:ui": "playwright test --ui",
     "test:report": "playwright show-report",
-    "codegen": "playwright codegen https://qa.taltektc.com",
+    "codegen": "playwright codegen $BASE_URL",
     "plan:to-excel": "node scripts/plan-to-excel.js"
   },
   "keywords": [],
